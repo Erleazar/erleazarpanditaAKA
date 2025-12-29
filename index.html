@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Katalog E-Commerce DFS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="control-group">
+                <label for="depthInput">Level Kedalaman Kategori</label>
+                <input type="number" id="depthInput" value="4" min="1" max="20">
+            </div>
+            <div class="control-group">
+                <label for="branchInput">Jumlah Sub-Kategori</label>
+                <input type="number" id="branchInput" value="2" min="1" max="10">
+            </div>
+            <button id="runBtn" class="primary-btn">
+                Mulai Pencarian DFS
+            </button>
+            <button id="resetBtn" class="secondary-btn">
+                Reset Grafik
+            </button>
+            <div class="status-msg" id="globalStatus">Sistem Siap</div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Analisis Pencarian Katalog E-Commerce</h1>
+                <p>Perbandingan Performa Iteratif vs Rekursif</p>
+            </header>
+            
+            <section class="stepper-container">
+                <div class="step-card" id="card-tree">
+                    <div class="step-info">
+                        <h3>Total Kategori N</h3>
+                        <p class="status-text">Menunggu...</p>
+                    </div>
+                    <div class="step-result"><span class="value">-</span></div>
+                </div>
+                <div class="step-card" id="card-iterative">
+                    <div class="step-info">
+                        <h3>Waktu Iteratif</h3>
+                        <p class="status-text">Manual Loop</p>
+                    </div>
+                    <div class="step-result"><span class="value">-</span></div>
+                </div>
+                <div class="step-card" id="card-recursive">
+                    <div class="step-info">
+                        <h3>Waktu Rekursif</h3>
+                        <p class="status-text">Function Call</p>
+                    </div>
+                    <div class="step-result"><span class="value">-</span></div>
+                </div>
+            </section>
+
+            <section class="tree-visual-section">
+                <h2>Visualisasi Struktur Katalog</h2>
+                <div class="canvas-wrapper">
+                    <canvas id="treeCanvas"></canvas>
+                    <div id="treeMessage" class="tree-msg" style="display:none;"></div>
+                </div>
+            </section>
+
+            <section class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
